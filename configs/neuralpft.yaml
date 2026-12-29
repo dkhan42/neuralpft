@@ -1,0 +1,45 @@
+# Learn the KS eigenvalue sum and its density derivative.
+objective: neuralpft
+data:
+  train: data/train
+  validation: data/validation
+  all_electron: false
+  first_n: 0  # First and last windows apply to all splits. Zero for both uses all steps.
+  last_n: 0
+  train_first_n: 0  # Limit training only. Leave first_n and last_n at zero.
+  stride: 1  # Sample every Nth training step and keep the final selected step.
+
+basis:
+  lmax: 4  # Maximum angular degree passed to KSFormer. Use null for all shells.
+  gauge: geometric  # Required for Gaussian SCF-Traces archives.
+
+model:
+  attention: local
+  cutoff: 7.0  # Angstrom
+  radial_range: null  # Angstrom. Defaults to cutoff.
+  width: 64
+  depth: 6
+  heads: 4
+  mmax: 2
+  radial_distances: 22
+  distance_bias: true
+  occupation_conditioning: repeated  # repeated or none
+
+train:
+  device: auto
+  ddp: false
+  seed: 42
+  output: runs/neuralpft
+  epochs: 50
+  batch_size: 4
+  accumulate: 16
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  scheduler: cosine
+  warmup_steps: 100
+  min_lr_ratio: 0.05
+  grad_clip_norm: 5.0
+  band_weight: 1.0
+  density_weight: 16
+  validation_every: 1
+  monitor: auto

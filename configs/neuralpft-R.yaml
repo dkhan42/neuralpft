@@ -1,0 +1,31 @@
+# Fine-tune the selected NeuralPFT checkpoint on the same zero-field archives.
+# The parent supplies the model settings, Gaussian basis (lmax and gauge) and SAD baseline.
+objective: neuralpft
+data:
+  train: data/train
+  validation: data/validation
+  all_electron: true
+  last_n: 8
+  validation_last_n: 4
+
+train:
+  device: auto
+  ddp: false
+  init_checkpoint: runs/neuralpft_forces
+  output: runs/neuralpft-R
+  epochs: 20
+  batch_size: 16  # The last eight steps of two trajectories per update across all ranks.
+  seed: 42
+  learning_rate: 0.000015
+  weight_decay: 0.0001
+  scheduler: cosine_full
+  warmup_steps: 15
+  min_lr_ratio: 0.1
+  grad_clip_norm: 5.0
+  band_weight: 1
+  density_weight: 3000
+  force_weight: 50000
+  force_last_n: 3
+  response_weight: 5000
+  validation_every: 2
+  monitor: auto

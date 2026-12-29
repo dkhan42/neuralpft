@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "npft"
+version = "0.1.0"
+description = "Neural potential functional theory with KSFormer"
+readme = "README.md"
+requires-python = ">=3.11"
+license-files = ["THIRD_PARTY_NOTICES"]
+dependencies = [
+    "scf-traces>=0.1,<0.2", "torch>=2.6", "e3nn>=0.5.1,<0.6",
+    "numpy>=1.26", "scipy", "pyscf==2.15.1", "PyYAML>=6", "pydantic>=2,<3"
+]
+
+[project.optional-dependencies]
+cuda12 = ["scf-traces[cuda12]>=0.1,<0.2", "torch==2.10.0"]
+test = ["pytest>=8"]
+
+[project.scripts]
+npft-train = "npft.training.cli:train"
+npft-evaluate = "npft.training.cli:evaluate"
+npft-scf = "npft.inference:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/npft/configs" = ["configs/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

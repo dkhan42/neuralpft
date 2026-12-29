@@ -1,0 +1,52 @@
+The following license terms apply exclusively to the identified third-party
+components. They do not grant any license to the original NeuralPFT code.
+
+NeuralSCF, revision 6c87bb72a7a7a338aa44db4d0de92d032dde12b1
+https://github.com/songfeitong/neuralscf
+Copyright (c) 2026 Feitong Song and Ji Feng
+
+EquiformerV2, revision d5ad4be729b56f74012ebb7f097f77c5b00a1004
+https://github.com/atomicarchitects/equiformer_v2
+Copyright (c) 2023 Yi-Lun Liao
+Copyright (c) Facebook, Inc. and its affiliates.
+
+EquiformerV3, revision a7300c58df683dc99cb48027d5bfd4c887486c48
+https://github.com/atomicarchitects/equiformer_v3
+Copyright (c) 2026 The Atomic Architects
+
+Sources for src/npft/ksformer/equiformer/
+
+- so2.py adapts the order-wise convolutions from NeuralSCF's
+  neuralscf/models/modules/so2_ops.py to a single spherical resolution.
+- spherical.py adapts the degree-wise linear layer, equivariant RMS
+  normalization, and gated activation in so3.py, normalization_v2.py,
+  and activation_v2.py under neuralscf/models/modules. Edge-frame rotations
+  use new geometry-dependent matrices constructed with e3nn couplings.
+- block.py adapts the local attention and feedforward structure in
+  neuralscf/models/modules/transformer_block_v2.py. It uses smooth
+  cutoff attention weights, including for a molecule with one edge
+  into each atom.
+- v3.py follows EquiformerV3's design for compact SO(2) rotations, merged
+  normalization and the spherical feedforward layer. The reference
+  implementations are in so3.py, layer_norm.py and transformer_block.py
+  under experimental/models/equiformer_v3/.
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
