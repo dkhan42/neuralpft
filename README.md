@@ -1,5 +1,7 @@
 # NeuralPFT
 
+**[Read the preprint (PDF)](NeuralPFT.pdf)**
+
 Neural potential functional theory (NeuralPFT) is an orbital-free framework for **spin-polarized molecular electronic structure**. Its self-consistent field (SCF) solver uses a single learned potential functional to predict variationally consistent total energies and electron densities. At convergence, it also evaluates first-order properties such as dipole moments and, for all-electron calculations, nuclear forces.
 
 NeuralPFT replaces orbital diagonalization in Kohn–Sham density functional theory (KS-DFT) with KSFormer, an equivariant transformer. At fixed nuclear positions, KSFormer learns the sum of occupied KS eigenvalues for a spin potential $v_{s,\sigma}$ and population $N_\sigma$. Differentiating this scalar with respect to the potential gives the output spin density.
